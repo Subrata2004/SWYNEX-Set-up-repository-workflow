@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,,,,
-T02,Missing or empty input,,,,
-T03,Constraint violation,,,,
+T01,Normal input,Valid 24-record CSV passes validate.py and GitHub Actions CI on PR,VALIDATION PASSED (24 valid records) and GitHub Actions check passed,PASS,evidence/case1-pass.png
+T02,Missing or empty input,Missing duration_seconds fails validation without silent replacement,VALIDATION FAILED: Row 2: Missing value in 'duration_seconds',PASS,evidence/case2-case3-validation-fail.png
+T03,Constraint violation,Invalid stage and negative duration fail validation; direct push to main blocked,VALIDATION FAILED: Row 2 Invalid stage 'cancelled' and duration_seconds cannot be negative (-15); direct push to main rejected by GH013 (Changes must be made through a pull request; Required status check 'validate' is expected),PASS,evidence/case2-case3-validation-fail.png; evidence/case3-protected-block.png
